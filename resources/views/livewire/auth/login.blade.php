@@ -32,7 +32,7 @@
                                 <img src="{{ asset('assets/assets/images/logo-presensi.png') }}">
                             </div>
                             <h3>Login Presensi</h3>
-                            <h6 class="font-weight-dark">Silahkan masukan data email dan password anda</h6>
+                            <h6 class="font-dark">Silahkan masukan data email dan password anda</h6>
                             <form class="pt-3" wire:submit.prevent="login">
                                 <div class="form-group input-group flex-nowrap">
                                     <span class="input-group-text bg-success" id="addon-wrapping">📧</span>

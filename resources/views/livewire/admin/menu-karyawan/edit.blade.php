@@ -3,7 +3,7 @@
         <div class="card">
             <div class="card-body">
                 <h4 class="card-title">Form Data User</h4>
-                <p class="card-description">Tambah Data user</p>
+                <p class="card-description">Edit Data user</p>
                 <form class="forms-sample" wire:submit.prevent="update">
                     <input type="hidden" wire:model="id">
                     <div class="form-group">

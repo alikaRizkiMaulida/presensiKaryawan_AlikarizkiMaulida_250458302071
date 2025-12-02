@@ -48,7 +48,7 @@ class ShowDepartemen extends Component
             ->paginate(5);
 
         return view('livewire.admin.menu-departemen.show-departemen', [
-            'departmens' => $departemen,
+            'departemen' => $departemen,
         ]);
     }
 
@@ -75,15 +75,7 @@ class ShowDepartemen extends Component
 
         $this->confirmDeleteId = null;
 
-        return redirect()->route('showTable');
-    }
-
-    //modal detail
-    public $selectedUser;
-
-    public function showDetail($id)
-    {
-        $this->selectedUser = Departmen::find($id);
+        return redirect()->route('departemenShow');
     }
 
 }

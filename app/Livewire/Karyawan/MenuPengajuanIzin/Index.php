@@ -56,7 +56,8 @@ class Index extends Component
     public function mount()
     {
         $this->user_id = Auth::id();
-        $this->now     = now();
+
+        $this->now = now();
     }
 
     public function updateTime()

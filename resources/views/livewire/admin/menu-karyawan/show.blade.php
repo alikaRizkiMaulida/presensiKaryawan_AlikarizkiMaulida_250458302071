@@ -18,7 +18,7 @@
 
                         <div class="col-md-6">
                             <label for="" class="form-label">Filter User</label>
-                            <select class="form-control" wire:model.live="filterRole">
+                            <select class="form-select" wire:model.live="filterRole">
                                 <option value="">Semua Role</option>
                                 <option value="admin">Admin</option>
                                 <option value="karyawan">Karyawan</option>
@@ -34,25 +34,25 @@
                     </div>
 
                     <div class="table-responsive">
-                        <table class="table table-bordered" border="2">
-                            <thead>
+                        <table class="table table-striped align-middle table-hover">
+                            <thead class="table-dark">
                                 <tr>
-                                    <th>No</th>
+                                    <th class="text-center" style="width: 70px;">No</th>
                                     <th>Nama</th>
                                     <th>Jabatan</th>
                                     <th>Alamat</th>
                                     <th>Role</th>
-                                    <th>Aksi</th>
+                                    <th class="text-center" style="width:150px;">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($users as $row)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
+                                    <td class="text-center">{{ $loop->iteration }}</td>
                                     <td>{{ $row->name }}</td>
                                     <td>{{ $row->jabatan }}</td>
                                     <td>{{ $row->alamat }}</td>
-                                    <td>
+                                    <td class="text-center">
                                         @if ($row->role === 'admin')
                                         <span class="badge bg-primary">Admin</span>
                                         @else

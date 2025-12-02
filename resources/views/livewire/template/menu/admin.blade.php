@@ -15,7 +15,7 @@
     </a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="#icons" aria-expanded="false" aria-controls="icons">
+    <a class="nav-link" href="{{ route('departemenShow') }}" wire:navigate aria-expanded="false" aria-controls="icons">
         <span class="menu-title">Departemen</span>
         <i class="icon-chart menu-icon"></i>
     </a>
@@ -33,7 +33,7 @@
     </a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="#forms" aria-expanded="false" aria-controls="forms">
+    <a class="nav-link" href="{{route('pengajuanIzinShow')}}" wire:navigate aria-expanded="false" aria-controls="forms">
         <span class="menu-title">Izin Karyawan</span>
         <i class="icon-book menu-icon"></i>
     </a>

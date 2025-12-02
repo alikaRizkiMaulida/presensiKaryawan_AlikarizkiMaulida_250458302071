@@ -62,7 +62,6 @@ class Edit extends Component
 
             if ($user) {
                 $user->update([
-
                     'name'          => $this->name,
                     'alamat'        => $this->alamat,
                     'jenis_kelamin' => $this->jenis_kelamin,

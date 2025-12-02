@@ -45,7 +45,7 @@
         });
 
     });
-</script>
+</script> 
 
 {{-- @push('scripts')
 <script>

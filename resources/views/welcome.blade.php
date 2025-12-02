@@ -152,42 +152,47 @@
     </section>
 
     <footer class="text-center text-lg-start" style="background-color: #3E5F44;">
-        <div class="row">
-            <div class="col-6">
-                <div class="container py-5">
-                    <img src="{{ asset('assets/assets/images/logo-presensi.png') }}" alt="" width="20%" height="15%">
-                    <p class="text-light text-lg"><strong>Email :</strong> officelink2025@gmail.com</p>
-                    <p class="text-light"><strong>No :</strong>+627892347</p>
+        <div class="container">
+            <div class="row">
+                <div class="col-6 py-3">
+                    <div class="container py-5">
+                        <img src="{{ asset('assets/assets/images/logo-presensi.png') }}" alt="" width="20%"
+                            height="15%">
+                        <p class="text-light text-lg"><strong>Email :</strong> officelink2025@gmail.com</p>
+                        <p class="text-light"><strong>No :</strong>+627892347</p>
+                        <p class="text-light"><strong>Alamat :</strong> Jl. Raya Dayeuh, Sukanegara, Kec. Jonggol,
+                            Kabupaten Bogor, Jawa Barat 16830</p>
+                    </div>
                 </div>
-            </div>
-            <div class="col-6">
-                <div class="embed-map-fixed">
-                    <div class="embed-map-container"><iframe class="embed-map-frame" frameborder="0" scrolling="no"
-                            marginheight="0" marginwidth="0"
-                            src="https://maps.google.com/maps?width=500&height=250&hl=en&q=politeknik%20idn%20bogor&t=h&z=18&ie=UTF8&iwloc=B&output=embed"></iframe><a
-                            href="https://sprunkiretake.net"
-                            style="font-size:2px!important;color:gray!important;position:absolute;bottom:0;left:0;z-index:1;max-height:1px;overflow:hidden">sprunki
-                            retake</a></div>
-                    <style>
-                        .embed-map-fixed {
-                            position: relative;
-                            text-align: right;
-                            width: 500px;
-                            height: 250px;
-                        }
+                <div class="col-6 px-5 py-5">
+                    <div class="embed-map-fixed">
+                        <div class="embed-map-container"><iframe class="embed-map-frame" frameborder="0" scrolling="no"
+                                marginheight="0" marginwidth="0"
+                                src="https://maps.google.com/maps?width=500&height=250&hl=en&q=politeknik%20idn%20bogor&t=h&z=18&ie=UTF8&iwloc=B&output=embed"></iframe><a
+                                href="https://sprunkiretake.net"
+                                style="font-size:2px!important;color:gray!important;position:absolute;bottom:0;left:0;z-index:1;max-height:1px;overflow:hidden">sprunki
+                                retake</a></div>
+                        <style>
+                            .embed-map-fixed {
+                                position: relative;
+                                text-align: right;
+                                width: 500px;
+                                height: 250px;
+                            }
 
-                        .embed-map-container {
-                            overflow: hidden;
-                            background: none !important;
-                            width: 500px;
-                            height: 250px;
-                        }
+                            .embed-map-container {
+                                overflow: hidden;
+                                background: none !important;
+                                width: 500px;
+                                height: 250px;
+                            }
 
-                        .embed-map-frame {
-                            width: 500px !important;
-                            height: 250px !important;
-                        }
-                    </style>
+                            .embed-map-frame {
+                                width: 500px !important;
+                                height: 250px !important;
+                            }
+                        </style>
+                    </div>
                 </div>
             </div>
         </div>
