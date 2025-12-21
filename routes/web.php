@@ -1,7 +1,7 @@
 <?php
 
 use App\Livewire\Admin\Dashboard;
-use App\Livewire\Admin\Location\KonfigurasiLocation;
+use App\Livewire\admin\Location\KonfigurasiLocation;
 use App\Livewire\Admin\MenuDepartemen\CreateDepartemen;
 use App\Livewire\Admin\MenuDepartemen\EditDepartemen;
 use App\Livewire\Admin\MenuDepartemen\ShowDepartemen;
@@ -9,15 +9,21 @@ use App\Livewire\Admin\MenuKaryawan\Create;
 use App\Livewire\Admin\MenuKaryawan\Edit;
 use App\Livewire\Admin\MenuKaryawan\Show;
 use App\Livewire\Admin\MenuPengajuanIzin\ShowIzin;
+use App\Livewire\Admin\MenuPresensi\Show as MenuPresensiShow;
 use App\Livewire\Auth\Login;
+use App\Livewire\Karyawan\Dashboard as KaryawanDashboard;
 use App\Livewire\Karyawan\MenuPengajuanIzin\Index;
 use App\Livewire\Karyawan\MenuPresensi\Index as PresensiIndex;
+use App\Models\Presensi;
+use Carbon\Carbon;
+use Illuminate\Http\Request as HttpRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
 Route::get('/login', Login::class)->name('login');
 
 // punya nya admin
@@ -39,13 +45,46 @@ Route::prefix('admin')->middleware(['auth', 'isAdmin'])->group(function () {
 
     //pengajuan izin
     Route::get('Pengajuan-Izin', ShowIzin::class)->name('pengajuanIzinShow');
+
+    //presensi
+    Route::get('Presensi-Karyawan', MenuPresensiShow::class)->name('presensiShow');
+    Route::get('/admin/presensi/cetak', function (HttpRequest $request) {
+
+        $mode    = $request->mode;
+        $tanggal = Carbon::parse($request->tanggal);
+
+        if ($mode === 'harian') {
+            $start = $tanggal->startOfDay();
+            $end   = $tanggal->endOfDay();
+            $judul = 'Laporan Presensi Harian';
+        } elseif ($mode === 'mingguan') {
+            $start = $tanggal->startOfWeek(Carbon::MONDAY);
+            $end   = $tanggal->endOfWeek(Carbon::SUNDAY);
+            $judul = 'Laporan Presensi Mingguan';
+        } else {
+            $start = $tanggal->startOfMonth();
+            $end   = $tanggal->endOfMonth();
+            $judul = 'Laporan Presensi Bulanan';
+        }
+
+        $presensis = Presensi::with('user')
+            ->whereBetween('created_at', [$start, $end])
+            ->orderBy('created_at')
+            ->get();
+
+        return view('livewire.admin.menu-presensi.presensi-cetak', compact(
+            'presensis',
+            'judul',
+            'start',
+            'end'
+        ));
+    })->name('presensi-cetak');
+
 });
 
 //punya nya karyawan
 Route::prefix('karyawan')->middleware(['auth', 'isKaryawan'])->group(function () {
-    Route::get('dashboard', function () {
-        return view('livewire.karyawan.dashboard');
-    })->name('karyawan.dashboard');
+    Route::get('dashboard', KaryawanDashboard::class)->name('karyawan.dashboard');
     Route::get('pengajuan-izin', Index::class)->name('pengajuanIzin');
     Route::get('presensi-karyawan', PresensiIndex::class)->name('presensiKaryawan');
 

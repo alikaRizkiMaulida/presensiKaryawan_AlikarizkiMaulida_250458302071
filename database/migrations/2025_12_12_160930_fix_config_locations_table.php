@@ -9,21 +9,18 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+    public function up()
     {
         Schema::create('config_locations', function (Blueprint $table) {
             $table->id();
-            $table->string('radius');
-            $table->string('latitude');
-            $table->string('longitude');
+            $table->decimal('radius', 10, 2)->nullable();
+            $table->decimal('latitude', 12, 9)->nullable();
+            $table->decimal('longitude', 12, 9)->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
+    public function down()
     {
         Schema::dropIfExists('config_locations');
     }

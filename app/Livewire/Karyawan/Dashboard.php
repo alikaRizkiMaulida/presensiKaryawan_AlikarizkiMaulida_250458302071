@@ -9,11 +9,12 @@ use Livewire\Component;
 
 class Dashboard extends Component
 {
+
     #[Layout('components.layouts.base')]
     #[Title('Dashboard')]
     public function render()
     {
-        $permission = Permission::where('user_id', Auth::id())->get();
+        $permission = Permission::where('user_id', Auth::id())->latest()->get();
         return view('livewire.karyawan.dashboard', [
             'permission' => $permission,
         ]);

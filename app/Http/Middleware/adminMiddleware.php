@@ -19,6 +19,5 @@ class adminMiddleware
             return $next($request);
         }
         abort(403, 'Akses ditolak, anda bukan Admin!');
-
     }
 }

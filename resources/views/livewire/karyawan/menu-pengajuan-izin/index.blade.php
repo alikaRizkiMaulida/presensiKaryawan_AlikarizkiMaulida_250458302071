@@ -1,7 +1,7 @@
 <div>
     <div wire:poll.1000ms="updateTime">
         <h2>
-            {{ $now->format('d M Y H:i:s') }}
+            {{ $now->setTimezone('Asia/Jakarta')->format('d M Y H:i:s') }}
         </h2>
     </div>
 
@@ -17,26 +17,30 @@
                             value="{{ auth()->user()->name }}" readonly>
                     </div>
                     <div class="form-group">
-                        <label>Tanggal Izin</label>
-                        <input type="date" class="form-control @error('tanggal_izin') is-invalid @enderror"
-                            wire:model="tanggal_izin" placeholder="tanggal_izin">
-                        @error('tanggal_izin')
-                        <span class="text-danger">{{ $message }}</span>
-                        @enderror
-                    </div>
-                    <div class="form-group">
-                        <label>Tanggal Masuk</label>
-                        <input type="date" class="form-control @error('tanggal_masuk') is-invalid @enderror"
-                            wire:model="tanggal_masuk" placeholder="tanggal_masuk">
-                        @error('tanggal_masuk')
-                        <span class="text-danger">{{ $message }}</span>
-                        @enderror
+                        <div class="row mb-2">
+                            <div class="col-md-6">
+                                <label>Tanggal Izin</label>
+                                <input type="date" class="form-control @error('tanggal_izin') is-invalid @enderror"
+                                    wire:model="tanggal_izin" placeholder="tanggal_izin">
+                                @error('tanggal_izin')
+                                <span class="text-danger">{{ $message }}</span>
+                                @enderror
+                            </div>
+                            <div class="col-md-6">
+                                <label>Tanggal Masuk</label>
+                                <input type="date" class="form-control @error('tanggal_masuk') is-invalid @enderror"
+                                    wire:model="tanggal_masuk" placeholder="tanggal_masuk">
+                                @error('tanggal_masuk')
+                                <span class="text-danger">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label>Lampiran</label>
                         <input type="file" class="form-control @error('lampiran') is-invalid @enderror"
                             wire:model="lampiran" accept=".pdf,.doc,.docx" placeholder="lampiran">
-                        <span>*berbentuk pdf</span>
+                        <span><small>*berbentuk pdf, doc, docx</small></span>
                         @error('lampiran')
                         <span class="text-danger">{{ $message }}</span>
                         @enderror

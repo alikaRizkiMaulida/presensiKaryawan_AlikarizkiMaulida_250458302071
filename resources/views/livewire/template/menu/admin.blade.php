@@ -27,7 +27,7 @@
     </a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="#forms" aria-expanded="false" aria-controls="forms">
+    <a class="nav-link" href="{{ route('presensiShow') }}" wire:navigate aria-expanded="false" aria-controls="forms">
         <span class="menu-title">Presensi Karyawan</span>
         <i class="icon-book-open menu-icon"></i>
     </a>

@@ -47,7 +47,7 @@
                     </div>
                     <div class="form-group">
                         <label for="exampleInputEmail3">password</label>
-                        <input type="password" class="form-control" id="exampleInputEmail3" wire:model="password"
+                        <input type="text" class="form-control" id="exampleInputEmail3" wire:model="password"
                             placeholder="password">
                         @error('password')
                         <span class="text-danger">{{ $message }}</span>
@@ -60,6 +60,19 @@
                             <option value="karyawan">Karyawan</option>
                         </select>
                         @error('role')
+                        <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="form-group">
+                        <label>Departemen</label>
+                        <select class="form-select @error('departmen_id') is-invalid @enderror"
+                            wire:model="departmen_id">
+                            <option value="">-- Pilih Departemen --</option>
+                            @foreach ($departmens as $dept)
+                            <option value="{{ $dept->id }}">{{ $dept->name_department }}</option>
+                            @endforeach
+                        </select>
+                        @error('departmen_id')
                         <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>

@@ -1,6 +1,8 @@
 <?php
 namespace App\Livewire\Admin\MenuKaryawan;
 
+use App\Models\Departmen;
+use App\Models\Employee;
 use App\Models\User;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -33,15 +35,24 @@ class Create extends Component
     #[Validate('required|in:admin,karyawan')]
     public $role;
 
+    #[Validate('required')]
+    public $departmen_id;
+    public $departmens;
+
     public function render()
     {
         return view('livewire.admin.menu-karyawan.create');
     }
 
+    public function mount()
+    {
+        $this->departmens = Departmen::all();
+    }
+
     public function create()
     {
         $this->validate();
-        User::create([
+        $user = User::create([
             'name'          => $this->name,
             'alamat'        => $this->alamat,
             'jenis_kelamin' => $this->jenis_kelamin,
@@ -49,6 +60,11 @@ class Create extends Component
             'email'         => $this->email,
             'password'      => bcrypt($this->password),
             'role'          => $this->role,
+        ]);
+
+        Employee::create([
+            'user_id'      => $user->id,
+            'departmen_id' => $this->departmen_id,
         ]);
 
         session()->flash('success', 'User berhasil ditambahkan!');

@@ -196,14 +196,12 @@
                 </div>
             </div>
         </div>
-
         <!-- Copyright -->
         <div class="text-center text-white p-3" style="background-color: rgba(0, 0, 0, 0.2);">
             <p>&copy; 2025 Office Link - Made by watashi</p>
         </div>
         <!-- Copyright -->
     </footer>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 

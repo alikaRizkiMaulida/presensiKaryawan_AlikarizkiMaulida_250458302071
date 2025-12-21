@@ -12,4 +12,10 @@ class Config_location extends Model
         'latitude',
         'longitude',
     ];
+
+    // Lokasi bisa dipakai di presensi
+    public function presensi()
+    {
+        return $this->hasMany(Presensi::class, 'lokasi_id');
+    }
 }

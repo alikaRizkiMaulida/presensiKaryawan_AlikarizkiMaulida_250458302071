@@ -24,7 +24,14 @@
 <body>
     <div class="container-scroller">
         <div class="container-fluid page-body-wrapper full-page-wrapper">
-            <div class="content-wrapper d-flex align-items-center auth bg-dark-subtle">
+            <div class="content-wrapper d-flex align-items-center auth bg-dark-subtle" style="
+        background-image:linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)),
+        url('https://png.pngtree.com/background/20230427/original/pngtree-tall-buildings-against-the-sky-over-miami-picture-image_2497608.jpg');
+
+        background-repeat:no-repeat;
+        background-size:cover;
+
+    ">
                 <div class="row flex-grow">
                     <div class="col-lg-4 mx-auto">
                         <div class="auth-form-dark text-left p-5 rounded">
@@ -36,14 +43,17 @@
                             <form class="pt-3" wire:submit.prevent="login">
                                 <div class="form-group input-group flex-nowrap">
                                     <span class="input-group-text bg-success" id="addon-wrapping">📧</span>
-                                    <input type="email" wire:model="email" class="form-control form-control-lg"
+                                    <input type="email" wire:model="email"
+                                        class="form-control form-control-lg @error('email') is-invalid @enderror"
                                         id="exampleInputEmail1" placeholder="enter email" aria-label="Username"
-                                        aria-describedby="addon-wrapping">
+                                        aria-describedby="addon-wrapping" @error('email') is-invalid @enderror>
                                     @error('email') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+
                                 </div>
                                 <div class="form-group input-group flex-nowrap">
                                     <span class="input-group-text bg-success" id="addon-wrapping">🔐</span>
-                                    <input type="password" wire:model="password" class="form-control form-control-lg"
+                                    <input type="password" wire:model="password"
+                                        class="form-control form-control-lg @error('password') is-invalid @enderror"
                                         id="exampleInputPassword1" placeholder="Password" aria-label="Username"
                                         aria-describedby="addon-wrapping">
                                     @error('password') <span class="text-red-500 text-sm">{{ $message }}</span>

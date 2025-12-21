@@ -84,7 +84,7 @@
                         <div class="col-md-6 col-xl report-inner-card">
                             <div class="inner-card-text">
                                 <span class="report-title">presensi karyawan</span>
-                                <h4>2650</h4>
+                                <h4>{{$presensi}}</h4>
                             </div>
                             <div class="inner-card-icon bg-warning">
                                 <i class="icon-globe-alt"></i>

@@ -39,7 +39,7 @@ class Index extends Component
         $fileName = time() . '_' . $this->lampiran->getClientOriginalName();
         $path     = $this->lampiran->storeAs('lampiran', $fileName, 'public');
         Permission::create([
-            'user_id'       => $this->user_id,
+            'user_id'       => Auth::id(),
             'tanggal_izin'  => $this->tanggal_izin,
             'tanggal_masuk' => $this->tanggal_masuk,
             'lampiran'      => $path,
@@ -56,8 +56,7 @@ class Index extends Component
     public function mount()
     {
         $this->user_id = Auth::id();
-
-        $this->now = now();
+        $this->now     = now('Asia/Jakarta');
     }
 
     public function updateTime()

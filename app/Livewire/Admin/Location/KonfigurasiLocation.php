@@ -10,57 +10,51 @@ class KonfigurasiLocation extends Component
 {
     #[Layout('components.layouts.base')]
     #[Title('Configurasi Lokasi')]
-    public $latitude;
-    public $longitude;
-    public $radius;
-
-    protected $listeners = [
-        'locationMoved' => 'getLocation', // event dari JS
-    ];
+    public $radius, $latitude, $longitude;
 
     public function mount()
     {
-        $lokasi          = Config_location::first();
-        $this->latitude  = $lokasi->latitude ?? -6.2000000;
-        $this->longitude = $lokasi->longitude ?? 106.8166667;
-        $this->radius    = $lokasi->radius ?? 50;
-    }
+        $data = Config_location::first();
 
-    public function getLocation($payload)
-    {
-        // $payload contains latitude & longitude
-        if (isset($payload['latitude'])) {
-            $this->latitude = $payload['latitude'];
+        if ($data) {
+            $this->radius    = $data->radius;
+            $this->latitude  = $data->latitude;
+            $this->longitude = $data->longitude;
+        } else {
+
+            $this->latitude  = -6.525355763916188;
+            $this->longitude = 107.03824758644737;
+            $this->radius    = 50;
+
         }
-
-        if (isset($payload['longitude'])) {
-            $this->longitude = $payload['longitude'];
-        }
-
     }
 
     public function save()
     {
+        // VALIDASI
         $this->validate([
-            'latitude'  => 'required|numeric',
-            'longitude' => 'required|numeric',
-            'radius'    => 'required|integer|min:1',
+            'radius'    => 'required|numeric|min:1',
+            'latitude'  => 'required|numeric|between:-90,90',
+            'longitude' => 'required|numeric|between:-180,180',
+        ], [
+            'radius.required'    => 'Radius wajib diisi',
+            'radius.min'         => 'Radius minimal 1 meter',
+            'latitude.required'  => 'Latitude wajib diisi',
+            'longitude.required' => 'Longitude wajib diisi',
         ]);
 
+        // SIMPAN / UPDATE
         Config_location::updateOrCreate(
-            ['id' => 1],
+            ['id' => 1], // diasumsikan hanya 1 data
             [
+                'radius'    => $this->radius,
                 'latitude'  => $this->latitude,
                 'longitude' => $this->longitude,
-                'radius'    => $this->radius,
             ]
         );
 
-        // Kirim notifikasi ke browser
-        $this->dispatchBrowserEvent('notify', [
-            'type'    => 'success',
-            'message' => 'Konfigurasi lokasi berhasil disimpan!',
-        ]);
+        session()->flash('success', 'Lokasi berhasil disimpan!');
+        return $this->redirect('config-location', navigate: true);
     }
 
     public function render()

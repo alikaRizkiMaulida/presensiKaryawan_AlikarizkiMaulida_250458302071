@@ -26,6 +26,24 @@ class User extends Authenticatable
         'role',
     ];
 
+    // Relasi ke tabel karyawan (1 user punya 1 data karyawan)
+    public function employees()
+    {
+        return $this->hasOne(Employee::class, 'user_id');
+    }
+
+    // Relasi ke presensi (1 user banyak presensi)
+    public function presensi()
+    {
+        return $this->hasMany(Presensi::class, 'user_id');
+    }
+
+    // Relasi ke pengajuan izin (1 user banyak izin)
+    public function permission()
+    {
+        return $this->hasMany(Permission::class, 'user_id');
+    }
+
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -47,5 +65,10 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password'          => 'hashed',
         ];
+    }
+
+    public function karyawan()
+    {
+        return $this->hasOne(Employee::class, 'user_id');
     }
 }

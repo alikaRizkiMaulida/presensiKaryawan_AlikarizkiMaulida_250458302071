@@ -3,10 +3,8 @@
 
 <head>
     @livewireStyles
-
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>{{ $title ?? 'Page Title' }}</title>
 
     {{-- CSS --}}
@@ -32,9 +30,6 @@
 </head>
 
 <body>
-
-    {{-- HEADER --}}
-    {{-- @include('livewire.template.header') --}}
 
     <div class="container-scroller">
 
@@ -87,8 +82,6 @@
     <script src="{{ asset('assets/assets/js/dashboard.js') }}"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-
 
     <!-- Leaflet JS -->
     <script src="/public/js/map-config.js"></script>

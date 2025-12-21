@@ -1,6 +1,7 @@
 <?php
 namespace App\Livewire\Admin\MenuKaryawan;
 
+use App\Models\Departmen;
 use App\Models\User;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\On;
@@ -17,12 +18,14 @@ class Show extends Component
 
     public $search = '';
     public $filterRole = '';
-
+    public $filterDepartmen = '';
+    public $departmens;
     protected $paginationTheme = 'bootstrap';
 
     protected $queryString = [
-        'search'     => ['except' => ''],
-        'filterRole' => ['except' => ''],
+        'search'          => ['except' => ''],
+        'filterRole'      => ['except' => ''],
+        'filterDepartmen' => ['except' => ''],
     ];
 
     // Reset halaman ketika search / filter berubah
@@ -45,11 +48,21 @@ class Show extends Component
             ->when($this->filterRole, function ($query) {
                 $query->where('role', $this->filterRole);
             })
+            ->when($this->filterDepartmen, function ($query) {
+                $query->whereHas('karyawan', function ($q) {
+                    $q->where('departmen_id', $this->filterDepartmen);
+                });
+            })
             ->paginate(5);
 
         return view('livewire.admin.menu-karyawan.show', [
             'users' => $users,
         ]);
+    }
+
+    public function mount()
+    {
+        $this->departmens = Departmen::all();
     }
 
     public $confirmDeleteId;
@@ -80,10 +93,17 @@ class Show extends Component
 
     //modal detail
     public $selectedUser;
+    public $selectedDepartmen;
 
     public function showDetail($id)
     {
         $this->selectedUser = User::find($id);
+
+        if ($this->selectedUser && $this->selectedUser->karyawan) {
+            $this->selectedDepartmen = $this->selectedUser->karyawan->departmen;
+        } else {
+            $this->selectedDepartmen = null;
+        }
 
     }
 

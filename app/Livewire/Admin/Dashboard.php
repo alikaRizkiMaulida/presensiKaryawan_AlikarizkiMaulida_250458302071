@@ -3,6 +3,7 @@ namespace App\Livewire\Admin;
 
 use App\Models\Departmen;
 use App\Models\Permission;
+use App\Models\Presensi;
 use App\Models\User;
 use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\Layout;
@@ -18,6 +19,7 @@ class Dashboard extends Component
         $karyawan   = User::where('role', 'karyawan')->count();
         $departemen = Departmen::count();
         $izin       = Permission::where('status', 'success')->count();
+        $presensi   = Presensi::count();
 
         Log::info('Dashboard Stats', [
             'karyawan' => $karyawan,
@@ -26,7 +28,7 @@ class Dashboard extends Component
         $location = config('config_location', []);
         // Log seluruh konfigurasi supaya semua data terlihat di log
         Log::info('Location Config (full)', $location);
-        // Ringkasan khusus untuk kemudahan pembacaan
+
         Log::info('Location Config (summary)', [
             'radius'    => $location['radius'] ?? null,
             'latitude'  => $location['latitude'] ?? null,
@@ -36,6 +38,6 @@ class Dashboard extends Component
         // Bagikan ke view tanpa perlu mengubah return compact()
         \Illuminate\Support\Facades\View::share('location', $location);
 
-        return view('livewire.admin.dashboard', compact('karyawan', 'departemen', 'izin'));
+        return view('livewire.admin.dashboard', compact('karyawan', 'departemen', 'izin', 'presensi'));
     }
 }

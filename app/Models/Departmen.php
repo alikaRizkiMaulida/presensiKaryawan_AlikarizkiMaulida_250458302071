@@ -11,4 +11,9 @@ class Departmen extends Model
         'kd_department',
         'name_department',
     ];
+
+    public function employees()
+    {
+        return $this->hasMany(Employee::class, 'departmen_id');
+    }
 }
