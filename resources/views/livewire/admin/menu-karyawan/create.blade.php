@@ -1,86 +1,193 @@
-{{-- <x-layouts.base> --}}
+<div>
+    <style>
+        /* === FORM CARD === */
+        .form-card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .08);
+        }
+
+        /* === FORM HEADER === */
+        .form-header {
+            border-bottom: 1px solid #eee;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+        }
+
+        .form-title {
+            font-weight: 700;
+            font-size: 22px;
+        }
+
+        .form-subtitle {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* === FORM GROUP === */
+        .form-group label {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #374151;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 12px;
+            padding: 12px 14px;
+            border: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 .15rem rgba(99, 102, 241, .25);
+        }
+
+        /* === SECTION DIVIDER === */
+        .form-section {
+            margin-bottom: 28px;
+        }
+
+        .form-section-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #4f46e5;
+            margin-bottom: 12px;
+        }
+
+        /* === BUTTON === */
+        .btn-submit {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            border: none;
+            padding: 10px 22px;
+            font-weight: 600;
+            border-radius: 14px;
+            box-shadow: 0 8px 18px rgba(99, 102, 241, .35);
+        }
+
+        .btn-submit:hover {
+            opacity: .95;
+        }
+
+        .btn-cancel {
+            border-radius: 14px;
+            padding: 10px 22px;
+        }
+    </style>
+
+
     <div class="col-12 grid-margin stretch-card">
-        <div class="card">
+        <div class="card form-card">
             <div class="card-body">
-                <h4 class="card-title">Form Data User</h4>
-                <p class="card-description">Tambah Data user</p>
-                <form class="forms-sample" wire:submit.prevent="create">
-                    <div class="form-group">
-                        <label for="exampleInputName1">Nama Lengkap</label>
-                        <input type="text" class="form-control" id="exampleInputName1" wire:model="name"
-                            placeholder="Name">
-                        @error('name')
-                        <span class="text-danger">{{ $message }}</span>
-                        @enderror
+
+                <!-- HEADER -->
+                <div class="form-header">
+                    <h4 class="form-title">Tambah User</h4>
+                    <p class="form-subtitle">Isi data user dengan lengkap dan benar</p>
+                </div>
+
+                <form wire:submit.prevent="create">
+
+                    <!-- SECTION: DATA PRIBADI -->
+                    <div class="form-section">
+                        <div class="form-section-title">👤 Data Pribadi</div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Nama Lengkap</label>
+                                <input type="text" class="form-control" wire:model="name" placeholder="Nama lengkap">
+                                @error('name') <small class="text-danger">{{ $message }}</small> @enderror
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>Jenis Kelamin</label>
+                                <select class="form-select" wire:model="jenis_kelamin">
+                                    <option value="">-- Pilih --</option>
+                                    <option value="male">Laki-Laki</option>
+                                    <option value="female">Perempuan</option>
+                                </select>
+                                @error('jenis_kelamin') <small class="text-danger">{{ $message }}</small> @enderror
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="exampleSelectGender">Jenis Kelamin</label>
-                        <select class="form-select" id="exampleSelectGender" wire:model="jenis_kelamin">
-                            <option required>-- jenis kelamin --</option>
-                            <option value="male">Laki-Laki</option>
-                            <option value="female">Perempuan</option>
-                        </select>
-                        @error('jenis_kelamin')
-                        <span class="text-danger">{{ $message }}</span>
-                        @enderror
+                    <!-- SECTION: KONTAK -->
+                    <div class="form-section">
+                        <div class="form-section-title">📩 Kontak</div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Email</label>
+                                <input type="email" class="form-control" wire:model="email"
+                                    placeholder="email@example.com">
+                                @error('email') <small class="text-danger">{{ $message }}</small> @enderror
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>Password</label>
+                                <input type="text" class="form-control" wire:model="password" placeholder="Password">
+                                @error('password') <small class="text-danger">{{ $message }}</small> @enderror
+                            </div>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="exampleTextarea1">alamat</label>
-                        <textarea class="form-control" id="exampleTextarea1" wire:model="alamat" rows="4"></textarea>
+
+                    <!-- SECTION: PEKERJAAN -->
+                    <div class="form-section">
+                        <div class="form-section-title">🏢 Pekerjaan</div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Jabatan</label>
+                                <input type="text" class="form-control" wire:model="jabatan" placeholder="Jabatan">
+                                @error('jabatan') <small class="text-danger">{{ $message }}</small> @enderror
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>Departemen</label>
+                                <select class="form-select" wire:model="departmen_id">
+                                    <option value="">-- Pilih Departemen --</option>
+                                    @foreach ($departmens as $dept)
+                                    <option value="{{ $dept->id }}">{{ $dept->name_department }}</option>
+                                    @endforeach
+                                </select>
+                                @error('departmen_id') <small class="text-danger">{{ $message }}</small> @enderror
+                            </div>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="exampleInputPassword4">jabatan</label>
-                        <input type="text" class="form-control" id="exampleInputPassword4" wire:model="jabatan"
-                            placeholder="jabatan">
-                        @error('jabatan')
-                        <span class="text-danger">{{ $message }}</span>
-                        @enderror
+
+                    <!-- SECTION: LAINNYA -->
+                    <div class="form-section">
+                        <div class="form-section-title">⚙️ Lainnya</div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Role</label>
+                                <select class="form-select" wire:model="role">
+                                    <option value="admin">Admin</option>
+                                    <option value="karyawan">Karyawan</option>
+                                </select>
+                                @error('role') <small class="text-danger">{{ $message }}</small> @enderror
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label>Alamat</label>
+                                <textarea class="form-control" wire:model="alamat" rows="3"></textarea>
+                            </div>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="exampleInputCity1">Email</label>
-                        <input type="email" class="form-control" id="exampleInputCity1" wire:model="email"
-                            placeholder="Location">
-                        @error('email')
-                        <span class="text-danger">{{ $message }}</span>
-                        @enderror
+
+                    <!-- ACTION -->
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="button" class="btn btn-light btn-cancel">Cancel</button>
+                        <button type="submit" class="btn btn-submit text-white">Simpan Data</button>
                     </div>
-                    <div class="form-group">
-                        <label for="exampleInputEmail3">password</label>
-                        <input type="text" class="form-control" id="exampleInputEmail3" wire:model="password"
-                            placeholder="password">
-                        @error('password')
-                        <span class="text-danger">{{ $message }}</span>
-                        @enderror
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleSelectGender">Role</label>
-                        <select class="form-select" id="exampleSelectGender" wire:model="role">
-                            <option value="admin">Admin</option>
-                            <option value="karyawan">Karyawan</option>
-                        </select>
-                        @error('role')
-                        <span class="text-danger">{{ $message }}</span>
-                        @enderror
-                    </div>
-                    <div class="form-group">
-                        <label>Departemen</label>
-                        <select class="form-select @error('departmen_id') is-invalid @enderror"
-                            wire:model="departmen_id">
-                            <option value="">-- Pilih Departemen --</option>
-                            @foreach ($departmens as $dept)
-                            <option value="{{ $dept->id }}">{{ $dept->name_department }}</option>
-                            @endforeach
-                        </select>
-                        @error('departmen_id')
-                        <span class="text-danger">{{ $message }}</span>
-                        @enderror
-                    </div>
-                    <button type="submit" class="btn btn-primary me-2">Submit</button>
-                    <button class="btn btn-light">Cancel</button>
+
                 </form>
             </div>
         </div>
     </div>
-    {{--
-</x-layouts.base> --}}
+
+</div>

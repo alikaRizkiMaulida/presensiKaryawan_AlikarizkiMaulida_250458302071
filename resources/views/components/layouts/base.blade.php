@@ -27,6 +27,7 @@
             border-radius: 10px;
         }
     </style>
+    @livewireStyles
 </head>
 
 <body>
@@ -65,21 +66,21 @@
     {{-- JS --}}
     <script src="{{ asset('assets/assets/vendors/js/vendor.bundle.base.js') }}"></script>
     <script src="{{ asset('assets/assets/vendors/chart.js/chart.umd.js') }}"></script>
-    <script src="{{ asset('assets/assets/vendors/jvectormap/jquery-jvectormap.min.js') }}"></script>
     <script src="{{ asset('assets/assets/vendors/jvectormap/jquery-jvectormap-world-mill-en.js') }}"></script>
     <script src="{{ asset('assets/assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.js') }}"></script>
     <script src="{{ asset('assets/assets/vendors/moment/moment.min.js') }}"></script>
     <script src="{{ asset('assets/assets/vendors/daterangepicker/daterangepicker.js') }}"></script>
-    <script src="{{ asset('assets/assets/vendors/chartist/chartist.min.js') }}"></script>
     <script src="{{ asset('assets/assets/vendors/progressbar.js/progressbar.min.js') }}"></script>
     <script src="{{ asset('assets/assets/js/jquery.cookie.js') }}"></script>
+    <script src="{{ asset('assets/assets/vendors/jvectormap/jquery-jvectormap.min.js') }}"></script>
+    <script src="{{ asset('assets/assets/vendors/chartist/chartist.min.js') }}"></script>
 
+    <script src="{{ asset('assets/assets/js/dashboard.js') }}"></script>
     <script src="{{ asset('assets/assets/js/off-canvas.js') }}"></script>
     <script src="{{ asset('assets/assets/js/hoverable-collapse.js') }}"></script>
     <script src="{{ asset('assets/assets/js/misc.js') }}"></script>
     <script src="{{ asset('assets/assets/js/settings.js') }}"></script>
     <script src="{{ asset('assets/assets/js/todolist.js') }}"></script>
-    <script src="{{ asset('assets/assets/js/dashboard.js') }}"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 

@@ -1,7 +1,8 @@
 <?php
 
 use App\Livewire\Admin\Dashboard;
-use App\Livewire\admin\Location\KonfigurasiLocation;
+use App\Livewire\Admin\Location\LocationForm;
+use App\Livewire\Admin\Location\LocationIndex;
 use App\Livewire\Admin\MenuDepartemen\CreateDepartemen;
 use App\Livewire\Admin\MenuDepartemen\EditDepartemen;
 use App\Livewire\Admin\MenuDepartemen\ShowDepartemen;
@@ -36,7 +37,9 @@ Route::prefix('admin')->middleware(['auth', 'isAdmin'])->group(function () {
     Route::get('update-karyawan/{id}', Edit::class)->name('updateKaryawan');
 
     //config location
-    Route::get('config-location', KonfigurasiLocation::class)->name('configLocation');
+    Route::get('location-index', LocationIndex::class)->name('LocationIndex');
+    Route::get('location-form', LocationForm::class)->name('LocationForm');
+    Route::get('location-form/{id}/edit', LocationForm::class)->name('locationEdit');
 
     //departemen
     Route::get('departemen', ShowDepartemen::class)->name('departemenShow');
@@ -53,7 +56,11 @@ Route::prefix('admin')->middleware(['auth', 'isAdmin'])->group(function () {
         $mode    = $request->mode;
         $tanggal = Carbon::parse($request->tanggal);
 
-        if ($mode === 'harian') {
+        if ($mode === 'custom') {
+            $start = Carbon::parse($request->tanggal_mulai)->startOfDay();
+            $end   = Carbon::parse($request->tanggal_selesai)->endOfDay();
+            $judul = 'Laporan Presensi (Custom)';
+        } elseif ($mode === 'harian') {
             $start = $tanggal->startOfDay();
             $end   = $tanggal->endOfDay();
             $judul = 'Laporan Presensi Harian';
@@ -67,10 +74,17 @@ Route::prefix('admin')->middleware(['auth', 'isAdmin'])->group(function () {
             $judul = 'Laporan Presensi Bulanan';
         }
 
-        $presensis = Presensi::with('user')
-            ->whereBetween('created_at', [$start, $end])
-            ->orderBy('created_at')
-            ->get();
+        if ($mode === 'harian') {
+            $presensis = Presensi::with('user')
+                ->whereDate('created_at', $tanggal)
+                ->orderBy('created_at')
+                ->get();
+        } else {
+            $presensis = Presensi::with('user')
+                ->whereBetween('created_at', [$start, $end])
+                ->orderBy('created_at')
+                ->get();
+        }
 
         return view('livewire.admin.menu-presensi.presensi-cetak', compact(
             'presensis',

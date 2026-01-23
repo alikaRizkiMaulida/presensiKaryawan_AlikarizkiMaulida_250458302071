@@ -1,49 +1,83 @@
 <div>
     <div class="container py-4">
+
+        {{-- HEADER --}}
         <div class="card mb-4 shadow-sm">
             <div class="card-body d-flex justify-content-between align-items-center flex-wrap">
                 <div>
                     <h5 class="mb-1">Halo, {{ Auth::user()->name }} 👋</h5>
-                    <small class="text-muted">
-                        Selamat bekerja, semoga harimu produktif
-                    </small>
+                    <small class="text-muted">Selamat bekerja, semoga harimu produktif</small>
+
                 </div>
+
                 <div class="text-end" wire:poll.1000ms="updateTime">
-                    <h4 class="mb-0" id="clock">{{ $now->setTimezone('Asia/Jakarta')->format('H:i:s') }} WIB</h4>
-                    <small class="text-muted">{{ $now->setTimezone('Asia/Jakarta')->format('d M Y') }}</small>
+                    <h4 class="mb-0">{{ $now->setTimezone('Asia/Jakarta')->format('H:i:s') }} WIB</h4>
+                    <small class="text-muted">
+                        {{ $now->setTimezone('Asia/Jakarta')->format('d M Y') }}
+                    </small>
+                    <div class="alert alert-secondary small">
+                        <div>User:</div>
+                        <div>Lat: {{ $userLat }}</div>
+                        <div>Lng: {{ $userLng }}</div>
+
+                        @if ($lokasiValid)
+                        <hr>
+                        <div>Lokasi Valid:</div>
+                        <div>{{ $lokasiValid->nama_lokasi }}</div>
+                        <div>Lat: {{ $lokasiValid->latitude }}</div>
+                        <div>Lng: {{ $lokasiValid->longitude }}</div>
+                        <div>Radius: {{ $lokasiValid->radius }} m</div>
+                        @endif
+                    </div>
+
                 </div>
             </div>
         </div>
+        {{-- END HEADER --}}
+
 
         <div class="card shadow-sm mb-4">
             <div class="card-body">
                 <h5 class="mb-3">Presensi Hari Ini</h5>
 
                 {{-- PILIH HADIR --}}
-                <div class="row g-3 mt-2">
-                    <div class="col-6">
-                        <label class="card p-3 text-center cursor-pointer
-            {{ $permission === 'hadir' ? 'border-primary' : '' }}">
-                            <input type="radio" class="form-check-input d-none" wire:model.live="permission"
-                                value="hadir">
-                            <div class="fw-semibold">✅ Hadir</div>
-                        </label>
-                    </div>
+                <div class="d-grid gap-3 mt-3">
 
-                    <div class="col-6">
-                        <label class="card p-3 text-center cursor-pointer
-            {{ $permission === 'tidak_hadir' ? 'border-danger' : '' }}">
-                            <input type="radio" class="form-check-input d-none" wire:model.live="permission"
-                                value="tidak_hadir">
-                            <div class="fw-semibold">❌ Tidak Hadir</div>
-                        </label>
-                    </div>
+                    {{-- HADIR --}}
+                    <button wire:click="$set('permission','hadir')" wire:loading.attr="disabled"
+                        wire:target="$set('permission','hadir')" class="btn btn-lg d-flex align-items-center justify-content-center gap-2
+        {{ $permission === 'hadir' ? 'btn-success' : 'btn-outline-success' }}">
+
+                        <span wire:loading.remove wire:target="$set('permission','hadir')">
+                            <i class="fa fa-check-circle"></i> Saya Hadir Hari Ini
+                        </span>
+
+                        <span wire:loading wire:target="$set('permission','hadir')">
+                            <span class="spinner-border spinner-border-sm me-2"></span>
+                            Memproses...
+                        </span>
+                    </button>
+
+                    {{-- TIDAK HADIR --}}
+                    <button wire:click="$set('permission','tidak_hadir')" wire:loading.attr="disabled"
+                        wire:target="$set('permission','tidak_hadir')" class="btn btn-lg d-flex align-items-center justify-content-center gap-2
+        {{ $permission === 'tidak_hadir' ? 'btn-danger' : 'btn-outline-danger' }}">
+
+                        <span wire:loading.remove wire:target="$set('permission','tidak_hadir')">
+                            <i class="fa fa-times-circle"></i> Saya Tidak Hadir
+                        </span>
+
+                        <span wire:loading wire:target="$set('permission','tidak_hadir')">
+                            <span class="spinner-border spinner-border-sm me-2"></span>
+                            Memproses...
+                        </span>
+                    </button>
+
                 </div>
 
 
-
                 @if($permission === 'tidak_hadir')
-                <div class="alert alert-info">
+                <div class="alert alert-info mt-3">
                     Kamu memilih tidak hadir hari ini.
                 </div>
 
@@ -54,27 +88,38 @@
 
 
 
-                @if($permission === 'hadir')
-                <button class="btn btn-outline-primary w-100 mb-2" onclick="getLocation()">
+                @if ($permission === 'hadir')
+
+                {{-- AKTIFKAN LOKASI --}}
+                <button class="btn btn-outline-primary w-100 mt-3" onclick="getLocation()">
                     📍 Aktifkan Lokasi
                 </button>
 
-                <small class="text-muted d-block text-center mb-3">
+                <small class="text-muted d-block text-center my-2">
                     Lokasi digunakan untuk memastikan kamu berada di area kantor
                 </small>
 
-                @if($distance !== null)
-                <div class="alert alert-light border d-flex justify-content-between align-items-center">
-                    <span>📏 Jarak ke kantor</span>
-                    <strong>{{ round($distance) }} m</strong>
+                @if ($locationName)
+                <div class="alert alert-info text-center mt-2">
+                    🏢 Lokasi terdekat:
+                    <strong>{{ $locationName }}</strong>
                 </div>
                 @endif
 
 
-                @if($allowed)
+                {{-- INFO JARAK --}}
+                @if ($distance !== null)
+                <div class="alert {{ $allowed ? 'alert-success' : 'alert-danger' }} text-center">
+                    📏 Jarak ke lokasi: <strong>{{ $distance }} m</strong><br>
+                    {{ $allowed ? '✅ Dalam radius presensi' : '❌ Di luar radius presensi' }}
+                </div>
+                @endif
+
+
+                @if ($allowed && $userLat && $userLng)
 
                 {{-- ABSEN MASUK --}}
-                @if(!$absen_masuk)
+                @if (!$absen_masuk)
                 <div class="card border mb-3">
                     <div class="card-body">
                         <label class="form-label fw-semibold">📸 Foto Masuk</label>
@@ -88,7 +133,12 @@
                 @endif
 
                 {{-- ABSEN KELUAR --}}
-                @if($absen_masuk && !$absen_keluar)
+                @if ($absen_masuk && !$absen_keluar)
+
+                <button class="btn btn-outline-primary w-100 my-2" onclick="getLocation()">
+                    📍 Update Lokasi Pulang
+                </button>
+
                 <div class="card border mb-3">
                     <div class="card-body">
                         <label class="form-label fw-semibold">📸 Foto Keluar</label>
@@ -96,24 +146,27 @@
                     </div>
                 </div>
 
-                <button wire:click="absenKeluar" class="btn btn-warning w-100">
+                <button wire:click="absenKeluar" class="btn btn-warning w-100" @disabled(!$photo_keluar || !$userLat)>
                     Absen Pulang
                 </button>
                 @endif
 
+
+
                 {{-- SELESAI --}}
-                @if($absen_keluar)
+                @if ($absen_keluar)
                 <div class="alert alert-success mt-3 text-center">
                     Presensi hari ini sudah selesai ✅
                 </div>
                 @endif
 
-                @elseif($distance !== null)
-                <div class="alert alert-danger text-center">
+                @elseif ($distance !== null)
+                <div class="alert alert-danger text-center mt-3">
                     Kamu berada di luar area presensi
                 </div>
                 @endif
                 @endif
+
 
             </div>
         </div>
@@ -167,13 +220,25 @@
     }
 
     navigator.geolocation.getCurrentPosition(
-        (pos) => {
-            @this.set('userLat', pos.coords.latitude);
-            @this.set('userLng', pos.coords.longitude);
+        function(pos) {
+            const payload = {
+                lat: pos.coords.latitude,
+                lng: pos.coords.longitude
+            };
+
+            // Preferred: Livewire.emit if available, fallback to window.livewire.emit, otherwise dispatch DOM event
+            if (typeof Livewire !== 'undefined' && typeof Livewire.emit === 'function') {
+                Livewire.emit('setLocation', payload);
+            } else if (window.livewire && typeof window.livewire.emit === 'function') {
+                window.livewire.emit('setLocation', payload);
+            } else {
+                window.dispatchEvent(new CustomEvent('setLocation', { detail: payload }));
+            }
         },
-        () => {
+        function() {
             alert('Aktifkan GPS terlebih dahulu');
-        }
+        },
+        { enableHighAccuracy: true }
     );
 }
 </script>

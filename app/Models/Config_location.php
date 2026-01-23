@@ -8,6 +8,8 @@ class Config_location extends Model
     protected $table = 'config_locations';
 
     protected $fillable = [
+        'nama_lokasi',
+        'is_active',
         'radius',
         'latitude',
         'longitude',
@@ -16,6 +18,6 @@ class Config_location extends Model
     // Lokasi bisa dipakai di presensi
     public function presensi()
     {
-        return $this->hasMany(Presensi::class, 'lokasi_id');
+        return $this->hasMany(Presensi::class, 'location_id');
     }
 }

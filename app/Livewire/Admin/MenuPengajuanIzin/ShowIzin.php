@@ -39,12 +39,13 @@ class ShowIzin extends Component
     {
         $permission = Permission::query()
             ->when($this->search, function ($query) {
-                $query->where('jenis_izin', 'LIKE', '%' . $this->search . '%');
+                $query->whereHas('user', function ($q) {
+                    $q->where('name', 'like', '%' . $this->search . '%');
+                });
             })
             ->when($this->filterStatus, function ($query) {
                 $query->where('status', $this->filterStatus);
             })
-
             ->paginate(5);
 
         return view('livewire.admin.menu-pengajuan-izin.show-izin', [

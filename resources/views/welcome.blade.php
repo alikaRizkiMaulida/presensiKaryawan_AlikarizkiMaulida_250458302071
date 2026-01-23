@@ -11,6 +11,7 @@
 
 <body>
 
+    {{-- header --}}
     <header>
         {{-- navbar --}}
         <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: #3E5F44;">
@@ -43,14 +44,12 @@
 
         <!-- Background image -->
         <div class="p-5 text-center bg-image" style="
-        background-image:linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)),
-        url('https://png.pngtree.com/background/20230427/original/pngtree-tall-buildings-against-the-sky-over-miami-picture-image_2497608.jpg');
-        height: 450px;
-        margin-top: 58px;
-        background-repeat:no-repeat;
-        background-size:cover;
-
-    " id="home">
+            background-image:linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)),
+            url('https://png.pngtree.com/background/20230427/original/pngtree-tall-buildings-against-the-sky-over-miami-picture-image_2497608.jpg');
+            height: 450px;
+            margin-top: 58px;
+            background-repeat:no-repeat;
+            background-size:cover;" id="home">
             <div class="d-flex justify-content-center align-items-center h-100">
                 <div class="d-flex justify-content-center align-items-center h-100">
                     <div class="text-white">
@@ -65,6 +64,8 @@
         </div>
         <!-- Background image -->
     </header>
+    {{-- end --}}
+
 
     {{-- section about --}}
     <section class="py-5 px-2" id="about" style="background-color: #E8FFD7">
@@ -95,6 +96,7 @@
             </div>
         </div>
     </section>
+    {{-- end --}}
 
     {{-- section features --}}
     <section class="py-5" style="background-color:#5E936C;" id="features">
@@ -150,7 +152,9 @@
 
         </div>
     </section>
+    {{-- end--}}
 
+    {{-- footer --}}
     <footer class="text-center text-lg-start" style="background-color: #3E5F44;">
         <div class="container">
             <div class="row">
@@ -202,6 +206,8 @@
         </div>
         <!-- Copyright -->
     </footer>
+    {{-- end --}}
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 

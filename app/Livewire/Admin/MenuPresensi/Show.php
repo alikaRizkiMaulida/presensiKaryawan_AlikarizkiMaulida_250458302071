@@ -16,6 +16,9 @@ class Show extends Component
     public $modeCetak = 'harian';
     public $tanggal;
 
+    public $tanggalMulai;
+    public $tanggalSelesai;
+
     // Ringkasan
     public $totalKaryawan = 0;
     public $hadir = 0;
@@ -25,7 +28,10 @@ class Show extends Component
     public function mount()
     {
         // Default hari ini
-        $this->tanggal = Carbon::today()->toDateString();
+        $this->tanggal = Carbon::now()->toDateString();
+
+        $this->tanggalMulai   = Carbon::now()->toDateString();
+        $this->tanggalSelesai = Carbon::now()->toDateString();
         $this->loadData();
     }
 
@@ -56,13 +62,35 @@ class Show extends Component
         $this->loadData();
     }
 
+    public function updatedTanggalSelesai()
+    {
+        if ($this->tanggalSelesai < $this->tanggalMulai) {
+            $this->tanggalSelesai = $this->tanggalMulai;
+        }
+
+        $this->loadData();
+    }
+
+    public function updatedModeCetak()
+    {
+        $this->loadData();
+    }
+
     private function loadData()
     {
         // Total karyawan (role karyawan)
         $this->totalKaryawan = User::where('role', 'karyawan')->count();
 
         // Presensi tanggal terpilih
-        $presensiHariIni = Presensi::whereDate('created_at', $this->tanggal);
+
+        if ($this->modeCetak === 'harian') {
+            $presensiHariIni = Presensi::whereDate('created_at', $this->tanggal);
+        } elseif ($this->modeCetak === 'custom') {
+            $presensiHariIni = Presensi::whereBetween('created_at', [Carbon::parse($this->tanggalMulai)->startOfDay(), Carbon::parse($this->tanggalSelesai)->endOfDay()]);
+        } else {
+            [$start, $end]   = $this->getRangeTanggal();
+            $presensiHariIni = Presensi::whereBetween('created_at', [$start, $end]);
+        }
 
         $this->hadir = (clone $presensiHariIni)
             ->where('permission', 'hadir')
@@ -77,10 +105,25 @@ class Show extends Component
     }
     public function render()
     {
-        $presensis = Presensi::with('user')
-            ->whereDate('created_at', $this->tanggal)
-            ->latest()
-            ->get();
+        if ($this->modeCetak === 'harian') {
+            $presensis = Presensi::with('user')
+                ->whereDate('created_at', $this->tanggal)
+                ->latest()
+                ->get();
+        } elseif ($this->modeCetak === 'custom') {
+            $presensis = Presensi::with('user')
+                ->whereBetween('created_at', [Carbon::parse($this->tanggalMulai)->startOfDay(), Carbon::parse($this->tanggalSelesai)->endOfDay()])
+                ->orderBy('created_at', 'desc')
+                ->get();
+
+        } else {
+            [$start, $end] = $this->getRangeTanggal();
+            $presensis     = Presensi::with('user')
+                ->whereBetween('created_at', [$start, $end])
+                ->orderBy('created_at', 'desc')
+                ->get();
+        }
+
         return view('livewire.admin.menu-presensi.show', [
             'presensis' => $presensis,
         ]
